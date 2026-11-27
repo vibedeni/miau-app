@@ -1519,7 +1519,8 @@ function alerteStoc(trt) {
 }
 
 function trebuieBannerStocAscuns(trt) {
-  return trt.alertaStocAscunsaLa === today();
+  if (!trt.alertaStocAscunsaPanaLa) return false;
+  return today() <= trt.alertaStocAscunsaPanaLa;
 }
 
 function trebuieBannerInstalare() {
@@ -3451,7 +3452,9 @@ function attachAcasaEvents() {
   document.getElementById('btn-ascunde-alerta-stoc')?.addEventListener('click', () => {
     const trt = tratamentActiv();
     if (!trt) return;
-    trt.alertaStocAscunsaLa = today();
+    const d = new Date();
+    d.setDate(d.getDate() + 10);
+    trt.alertaStocAscunsaPanaLa = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
     saveData();
     document.getElementById('scroll-area').innerHTML = renderTab();
     attachTabEvents();
