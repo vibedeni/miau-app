@@ -20,7 +20,7 @@
   <meta property="og:image" content="https://app.miauapp.ro/og-image.png">
   <meta property="og:url" content="https://app.miauapp.ro">
   <meta name="twitter:card" content="summary">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; connect-src 'self' https://api.emailjs.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; connect-src 'self' https://api.emailjs.com https://miauapp.goatcounter.com; img-src 'self' data: https://miauapp.goatcounter.com; font-src 'self' https://fonts.gstatic.com;">
 </head>
 <body>
   <div id="app">
@@ -35,6 +35,9 @@
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
   <script src="app.js"></script>
+
+  <!-- Statistică anonimă de vizite (GoatCounter, fără cookie-uri) -->
+  <script data-goatcounter="https://miauapp.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
   <script>
     // Înregistrare Service Worker (PWA offline)

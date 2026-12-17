@@ -3186,6 +3186,9 @@ function onbNext() {
     }
     S.data.activId = trt.id;
     saveData();
+    // Statistică anonimă (GoatCounter): încă o familie a terminat configurarea.
+    // Nu trimite nimic din datele introduse. Fără internet, pur și simplu nu se numără.
+    try { window.goatcounter?.count?.({ path: 'configurare-terminata', title: 'Configurare terminată', event: true }); } catch (e) {}
     S.tab = 'acasa';
     S.timerStepIdx = null;
     S.timerDone = false;
