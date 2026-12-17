@@ -1,11 +1,12 @@
 // Service Worker — Miau App
 // Permite funcționarea offline după prima încărcare
 
-const CACHE_NAME = 'miau-v1.26';
+const CACHE_NAME = 'miau-v1.27';
 const FILES = [
   './index.html',
   './style.css',
   './app.js',
+  './sw-register.js',
   './manifest.json',
   './icon.svg',
   './icon-180.png'
@@ -29,6 +30,12 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   e.respondWith(
-    caches.match(e.request).then(cached => cached || fetch(e.request))
+    caches.match(e.request, { ignoreSearch: e.request.mode === 'navigate' }).then(cached =>
+      cached || fetch(e.request).catch(err => {
+        // Fără internet: deschiderea aplicației (ex. „/” de pe iPhone) primește pagina salvată
+        if (e.request.mode === 'navigate') return caches.match('./index.html');
+        throw err;
+      })
+    )
   );
 });
